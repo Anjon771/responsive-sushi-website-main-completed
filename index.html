@@ -1,33 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sushi | Off the belt</title>
-<meta name="description" content="A sushi counter with a moving belt. Take plates as they pass, stack them up and count the bill.">
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi | Rolled in front of you</title>
+<meta name="description" content="A sushi restaurant page where a maki roll comes together as you scroll, with a menu and an order basket.">
 <link rel="icon" href="img/one.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <div class="belt" id="belt">
-    <svg id="track" aria-hidden="true"><path class="edge"/><path class="rubber"/><path class="slats"/></svg>
-    <div id="plates" role="group" aria-label="Plates on the belt"></div>
-    <div class="noren" id="noren" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  </div>
-  <div class="seat">
-    <div class="hello"><h1>Sushi</h1><p id="talk">Take whatever you like when it comes past. Your plates are counted at the end.</p>
-      <div class="ask"><button type="button" id="ask" aria-expanded="false" aria-controls="menu">Ask the chef</button><div id="menu" hidden></div></div></div>
-    <div class="mine"><div id="pile" aria-hidden="true"></div>
-      <p class="sum"><b id="total">$0</b><span id="count">No plates yet</span></p>
-      <div class="row"><button type="button" id="back" disabled>Put one back</button><button type="button" id="pay" disabled>Pay</button></div></div>
-  </div>
-  <div class="key" aria-label="Plate prices"><span style="--c:#ffd21f">$4</span><span style="--c:#2f6bff">$6</span><span style="--c:#e3262e">$8</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main"><img src="img/one.webp" alt="" width="200" height="200">Sushi</a>
+  <nav aria-label="Main"><a href="#make">Inside a roll</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#find">Hours</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="sun" aria-hidden="true"></div>
+  <h1><span><i>Sushi</i></span></h1>
+  <div class="prod"><img src="img/board.webp" alt="A slate board of sushi rolls, nigiri and wasabi" width="894" height="614"></div>
+  <img class="bit k1" src="img/leaf.webp" alt="" width="142" height="300"><img class="bit k2" src="img/onion.webp" alt="" width="138" height="340"><img class="bit k3" src="img/leaf.webp" alt="" width="142" height="300">
+  <div class="say"><p>Rice, fish, and somebody who has rolled ten thousand of them.</p><a class="btn" href="#menu">See the menu</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><svg viewBox="0 0 600 600"><g id="nori"><circle cx="300" cy="300" r="282" fill="#13251a"/><circle cx="300" cy="300" r="282" fill="none" stroke="#2c4a35" stroke-width="10" stroke-dasharray="26 16"/></g><g id="rice"><circle cx="300" cy="300" r="250" fill="#fffdf6"/><g fill="#ece6d6"><ellipse cx="190" cy="493" rx="17" ry="8" transform="rotate(174 190 493)"/><ellipse cx="157" cy="469" rx="17" ry="8" transform="rotate(19 157 469)"/><ellipse cx="128" cy="440" rx="17" ry="8" transform="rotate(45 128 440)"/><ellipse cx="105" cy="406" rx="17" ry="8" transform="rotate(70 105 406)"/><ellipse cx="89" cy="369" rx="17" ry="8" transform="rotate(95 89 369)"/><ellipse cx="80" cy="329" rx="17" ry="8" transform="rotate(121 80 329)"/><ellipse cx="78" cy="288" rx="17" ry="8" transform="rotate(146 78 288)"/><ellipse cx="84" cy="247" rx="17" ry="8" transform="rotate(171 84 247)"/><ellipse cx="98" cy="208" rx="17" ry="8" transform="rotate(17 98 208)"/><ellipse cx="118" cy="173" rx="17" ry="8" transform="rotate(42 118 173)"/><ellipse cx="145" cy="142" rx="17" ry="8" transform="rotate(67 145 142)"/><ellipse cx="176" cy="116" rx="17" ry="8" transform="rotate(92 176 116)"/><ellipse cx="212" cy="96" rx="17" ry="8" transform="rotate(118 212 96)"/><ellipse cx="251" cy="83" rx="17" ry="8" transform="rotate(143 251 83)"/><ellipse cx="292" cy="78" rx="17" ry="8" transform="rotate(168 292 78)"/><ellipse cx="333" cy="80" rx="17" ry="8" transform="rotate(14 333 80)"/><ellipse cx="373" cy="90" rx="17" ry="8" transform="rotate(39 373 90)"/><ellipse cx="410" cy="107" rx="17" ry="8" transform="rotate(64 410 107)"/><ellipse cx="443" cy="131" rx="17" ry="8" transform="rotate(90 443 131)"/><ellipse cx="472" cy="160" rx="17" ry="8" transform="rotate(115 472 160)"/><ellipse cx="495" cy="194" rx="17" ry="8" transform="rotate(140 495 194)"/><ellipse cx="511" cy="231" rx="17" ry="8" transform="rotate(166 511 231)"/><ellipse cx="520" cy="271" rx="17" ry="8" transform="rotate(11 520 271)"/><ellipse cx="522" cy="312" rx="17" ry="8" transform="rotate(36 522 312)"/><ellipse cx="516" cy="353" rx="17" ry="8" transform="rotate(62 516 353)"/><ellipse cx="502" cy="392" rx="17" ry="8" transform="rotate(87 502 392)"/><ellipse cx="482" cy="427" rx="17" ry="8" transform="rotate(112 482 427)"/><ellipse cx="455" cy="458" rx="17" ry="8" transform="rotate(138 455 458)"/><ellipse cx="424" cy="484" rx="17" ry="8" transform="rotate(163 424 484)"/><ellipse cx="388" cy="504" rx="17" ry="8" transform="rotate(8 388 504)"/><ellipse cx="349" cy="517" rx="17" ry="8" transform="rotate(34 349 517)"/><ellipse cx="308" cy="522" rx="17" ry="8" transform="rotate(59 308 522)"/><ellipse cx="267" cy="520" rx="17" ry="8" transform="rotate(84 267 520)"/><ellipse cx="227" cy="510" rx="17" ry="8" transform="rotate(109 227 510)"/><ellipse cx="313" cy="490" rx="17" ry="8" transform="rotate(110 313 490)"/><ellipse cx="270" cy="488" rx="17" ry="8" transform="rotate(141 270 488)"/><ellipse cx="229" cy="476" rx="17" ry="8" transform="rotate(171 229 476)"/><ellipse cx="192" cy="456" rx="17" ry="8" transform="rotate(22 192 456)"/><ellipse cx="160" cy="428" rx="17" ry="8" transform="rotate(53 160 428)"/><ellipse cx="135" cy="394" rx="17" ry="8" transform="rotate(84 135 394)"/><ellipse cx="118" cy="354" rx="17" ry="8" transform="rotate(114 118 354)"/><ellipse cx="110" cy="313" rx="17" ry="8" transform="rotate(145 110 313)"/><ellipse cx="112" cy="270" rx="17" ry="8" transform="rotate(176 112 270)"/><ellipse cx="124" cy="229" rx="17" ry="8" transform="rotate(27 124 229)"/><ellipse cx="144" cy="192" rx="17" ry="8" transform="rotate(57 144 192)"/><ellipse cx="172" cy="160" rx="17" ry="8" transform="rotate(88 172 160)"/><ellipse cx="206" cy="135" rx="17" ry="8" transform="rotate(119 206 135)"/><ellipse cx="246" cy="118" rx="17" ry="8" transform="rotate(150 246 118)"/><ellipse cx="287" cy="110" rx="17" ry="8" transform="rotate(0 287 110)"/><ellipse cx="330" cy="112" rx="17" ry="8" transform="rotate(31 330 112)"/><ellipse cx="371" cy="124" rx="17" ry="8" transform="rotate(62 371 124)"/><ellipse cx="408" cy="144" rx="17" ry="8" transform="rotate(93 408 144)"/><ellipse cx="440" cy="172" rx="17" ry="8" transform="rotate(123 440 172)"/><ellipse cx="465" cy="206" rx="17" ry="8" transform="rotate(154 465 206)"/><ellipse cx="482" cy="246" rx="17" ry="8" transform="rotate(5 482 246)"/><ellipse cx="490" cy="287" rx="17" ry="8" transform="rotate(36 490 287)"/><ellipse cx="488" cy="330" rx="17" ry="8" transform="rotate(66 488 330)"/><ellipse cx="476" cy="371" rx="17" ry="8" transform="rotate(97 476 371)"/><ellipse cx="456" cy="408" rx="17" ry="8" transform="rotate(128 456 408)"/><ellipse cx="428" cy="440" rx="17" ry="8" transform="rotate(159 428 440)"/><ellipse cx="394" cy="465" rx="17" ry="8" transform="rotate(9 394 465)"/><ellipse cx="355" cy="482" rx="17" ry="8" transform="rotate(40 355 482)"/><ellipse cx="396" cy="426" rx="17" ry="8" transform="rotate(46 396 426)"/><ellipse cx="356" cy="448" rx="17" ry="8" transform="rotate(85 356 448)"/><ellipse cx="313" cy="458" rx="17" ry="8" transform="rotate(124 313 458)"/><ellipse cx="268" cy="455" rx="17" ry="8" transform="rotate(163 268 455)"/><ellipse cx="225" cy="439" rx="17" ry="8" transform="rotate(23 225 439)"/><ellipse cx="189" cy="413" rx="17" ry="8" transform="rotate(62 189 413)"/><ellipse cx="162" cy="377" rx="17" ry="8" transform="rotate(101 162 377)"/><ellipse cx="146" cy="335" rx="17" ry="8" transform="rotate(140 146 335)"/><ellipse cx="142" cy="290" rx="17" ry="8" transform="rotate(179 142 290)"/><ellipse cx="152" cy="246" rx="17" ry="8" transform="rotate(38 152 246)"/><ellipse cx="173" cy="206" rx="17" ry="8" transform="rotate(77 173 206)"/><ellipse cx="204" cy="174" rx="17" ry="8" transform="rotate(116 204 174)"/><ellipse cx="244" cy="152" rx="17" ry="8" transform="rotate(156 244 152)"/><ellipse cx="287" cy="142" rx="17" ry="8" transform="rotate(15 287 142)"/><ellipse cx="332" cy="145" rx="17" ry="8" transform="rotate(54 332 145)"/><ellipse cx="375" cy="161" rx="17" ry="8" transform="rotate(93 375 161)"/><ellipse cx="411" cy="187" rx="17" ry="8" transform="rotate(132 411 187)"/><ellipse cx="438" cy="223" rx="17" ry="8" transform="rotate(171 438 223)"/><ellipse cx="454" cy="265" rx="17" ry="8" transform="rotate(30 454 265)"/><ellipse cx="458" cy="310" rx="17" ry="8" transform="rotate(69 458 310)"/><ellipse cx="448" cy="354" rx="17" ry="8" transform="rotate(109 448 354)"/><ellipse cx="427" cy="394" rx="17" ry="8" transform="rotate(148 427 394)"/></g></g><g id="f1"><rect x="196" y="176" width="150" height="128" rx="34" fill="#ff8a5c"/><path d="M212 214q58-24 118 0M206 252q64-24 132 0" fill="none" stroke="#ffc6ab" stroke-width="11" stroke-linecap="round"/></g><g id="f2"><rect x="312" y="246" width="104" height="142" rx="30" fill="#8ccf4d"/><rect x="330" y="264" width="68" height="106" rx="22" fill="#d6efa5"/></g><g id="f3"><rect x="186" y="314" width="118" height="104" rx="26" fill="#ffd23f"/><path d="M204 348h82M204 380h82" stroke="#f0b400" stroke-width="8" stroke-linecap="round"/></g></svg><img src="img/futo.webp" alt="" width="823" height="696" loading="lazy"></div>
+  <div><h2>Inside a roll</h2><ol id="steps">
+    <li><h3>Nori on the outside</h3><p>Toasted seaweed. It has to be dry, or it goes chewy.</p></li>
+    <li><h3>Rice, still warm</h3><p>Pressed thin. Too much of it and you are eating a rice ball.</p></li>
+    <li><h3>Then the good part</h3><p>Salmon, avocado and egg, cut to the same length.</p></li>
+    <li><h3>Roll it, cut it, eat it</h3><p>Two bites at most. One if nobody is looking.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Menu</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Fish has good days</h2><p class="rise">We buy in the morning and write the menu after. If the salmon looks tired, there is no salmon.</p><p class="rise">That is annoying for about one day a month. The rest of the time it is why you come back.</p></div>
+  <div class="pic2 rise"><img src="img/salmon.webp" alt="Three pieces of salmon sushi on a wooden board" width="812" height="592" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/temaki.webp" alt="A temaki cone with salmon and spring onion" width="632" height="508" loading="lazy"></div>
+  <div><h2 class="rise">Open 9am to 11pm</h2><p class="rise">Every day. The counter has nine seats, and the best one is in front of the knife.</p><p class="rise"><a class="btn" href="#menu">Order to take away</a></p></div>
+</div></section>
 </main>
-<dialog id="bill"><h2>Thank you</h2><ul id="lines"></ul><p class="tot"><span>Total</span><b id="sum2"></b></p><p>This is a demo counter, so nobody will ask for a card.</p><button type="button" id="again">Sit down again</button></dialog>
-<p class="sr" role="status" id="say"></p>
-<p class="by"><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p>
-<script src="script.js"></script>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(33vw,520px)"><span style="--i:0">S</span><span style="--i:1">u</span><span style="--i:2">s</span><span style="--i:3">h</span><span style="--i:4">i</span></p><div class="wrap foot"><p>Food for the soul, and for lunch.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your basket</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Place order</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
